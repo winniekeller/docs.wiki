@@ -6,10 +6,10 @@
 * [PC端数据库](https://github.com/winniekeller/docs/wiki/db-pc)
 
 ## API 说明
-### 后台管理
+1.后台管理
 * [示例](https://github.com/winniekeller/docs/wiki/example)
 
-### PC端
+2.PC端
 * [示例](https://github.com/winniekeller/docs/wiki/example)
 
 ## 部署
