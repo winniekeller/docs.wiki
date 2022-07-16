@@ -15,7 +15,8 @@
 POST /login
 {
     "name": "admin",
-    "pwd": "827ccb0eea8a706c4c34a16891f84e7b"
+    "pwd": "827ccb0eea8a706c4c34a16891f84e7b",
+    "code": "1234"
 }
  
 Response:
@@ -38,6 +39,7 @@ Response:
 | --- | --- | --- | --- |
 | name | string | 是 | 用户名 |
 | pwd | string  | 是 |登陆密码，注意这里需要用 sha256（为64位的字符串）加密 |
+| code | string  | 是 |验证码 |
 
 输出参数：
 
