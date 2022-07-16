@@ -2,14 +2,34 @@
 * [系统概设](https://github.com/winniekeller/docs/wiki/design)
 
 ## 数据库设计
-* [后台管理数据库](https://github.com/winniekeller/docs/wiki/db-web)
+* [管理端数据库](https://github.com/winniekeller/docs/wiki/db-web)
 * [PC端数据库](https://github.com/winniekeller/docs/wiki/db-pc)
 
-## 后台管理API说明
-* [示例](https://github.com/winniekeller/docs/wiki/api-web)
+## API说明
 
-## PC端API说明
-* [示例](https://github.com/winniekeller/docs/wiki/api-pc)
+### API列表
+* [管理端API](https://github.com/winniekeller/docs/wiki/api-web)
+* [PC端API](https://github.com/winniekeller/docs/wiki/api-pc)
+
+### 公共说明
+* id生成规范
+
+| 字段 | 生成规则 |
+| --- | --- |
+| hospital id | string |
+| department id | string  |
+
+* 管理端返回码参考
+
+| 返回码 | 说明 |
+| --- | --- |
+| 0 | OK |
+
+* PC端返回码参考
+
+| 返回码 | 说明 |
+| --- | --- |
+| 0 | OK |
 
 ## 部署
 * Nginx 配置
