@@ -6,10 +6,10 @@
 * [PC端数据库](https://github.com/winniekeller/docs/wiki/db-pc)
 
 ## 后台管理API说明
-* [示例](https://github.com/winniekeller/docs/wiki/example)
+* [示例](https://github.com/winniekeller/docs/wiki/api-web)
 
 ## PC端API说明
-* [示例](https://github.com/winniekeller/docs/wiki/example)
+* [示例](https://github.com/winniekeller/docs/wiki/api-pc)
 
 ## 部署
 * Nginx 配置
