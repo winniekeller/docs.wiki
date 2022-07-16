@@ -13,18 +13,18 @@
 ```
 POST /login
 {
-    "name":"admin",
-    "pwd":"827ccb0eea8a706c4c34a16891f84e7b",
-    "code":"7886"
+    "name": "admin",
+    "pwd": "827ccb0eea8a706c4c34a16891f84e7b",
+    "code": "7886"
 }
 
 Response:
 {
-    "name":"管理员",
-    "desc":"智慧医院管理员",
-    "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "email":"138888888888@mail.com",
-    "phone":"138888888888"
+    "name": "管理员",
+    "desc": "智慧医院管理员",
+    "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+    "email": "138888888888@mail.com",
+    "phone": "138888888888"
 }
 ```
 
@@ -53,11 +53,11 @@ Response:
 ```
 POST /department
 {
-    "name":"心脏内科",
-    "desc":"心脏内科",
-    "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "owner":"张三",
-    "phone":"138888888888"
+    "name": "心脏内科",
+    "desc": "心脏内科",
+    "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+    "owner": "张三",
+    "phone": "138888888888"
 }
 ```
 
