@@ -1,16 +1,12 @@
-# 接口约定
+## 接口约定
 
-根路由：``/manage``
-
-
-
-# 登陆接口
+根路由：``/manage``。
 
 ## 验证码方案
 
-参考：[EasyCaptcha](https://gitee.com/ele-admin/EasyCaptcha)
+参考：[EasyCaptcha](https://gitee.com/ele-admin/EasyCaptcha)。
 
-## 登陆接口
+## 登录接口
 
 ```
 POST /login
@@ -30,6 +26,7 @@ Response body:
     "phone":"138888888888"
 }
 ```
+
 输入参数：
 
 | 字段 | 类型 | 是否必须 | 说明 |
@@ -48,9 +45,10 @@ Response body:
 | email    |string  | 是 | 用户的 email            |
 | phone    |string  | 是 | 用户电话                 |
 
-# 科室管理
+## 科室管理
 
-## 创建科室
+* 创建科室
+
 ```
 POST /department
 request body:
@@ -73,8 +71,10 @@ request body:
 | owner    |string  | 是 | 科室责任人    |
 | phone    |string  | 是 | 责任人电话    |
 
-输出参数： 无
-## 修改科室
+输出参数：无。
+
+* 修改科室
+
 ```
 PUT /department/:departmentId
 request body:
@@ -98,19 +98,22 @@ request body:
 | owner        |string  | 是 | 科室责任人    |
 | phone        |string  | 是 | 责任人电话    |
 
-输出参数： 无
+输出参数：无。
 
-## 删除科室
+* 删除科室
+
 ```
 DELETE /department/:departmentId
 ```
+
 输入参数：
 
 | 字段     | 类型 | 是否必须 | 说明       |
 |--------| --- | --- |----------|
 | departmentId   | string | 是 | 科室名 id   |
 
-## 查询科室列表
+* 查询科室列表
+
 ```
 GET /department
 Response body:
@@ -129,7 +132,7 @@ Response body:
 }
 ```
 
-输入参数：无
+输入参数：无。
 
 输出参数：
 
@@ -143,10 +146,10 @@ Response body:
 | owner      |string  | 是 | 科室责任人    |
 | phone      |string  | 是 | 责任人电话    |
 
-# 用户管理
+## 用户管理
+> 注意：只有全局管理可以使用相关功能
 
-注意，只有全局管理可以使用相关功能
-## 创建用户
+* 创建用户
 
 ```
 POST /user
@@ -172,9 +175,9 @@ request body:
 | phone    |string  | 是 | 用户电话                 |
 | pwd      |string  | 是 | 用户密码，注意需要md5加密       |
 
-输出参数： 无
+输出参数： 无。
 
-## 修改用户
+* 修改用户
 
 ```
 PUT /user/:userId
@@ -201,9 +204,9 @@ request body:
 | phone    |string  | 是 | 用户电话                 |
 | pwd      |string  | 是 | 用户密码，注意需要md5加密       |
 
-输出参数：无
+输出参数：无。
 
-## 删除用户
+* 删除用户
 
 ```
 DELETE /user/:userId
@@ -215,9 +218,9 @@ DELETE /user/:userId
 |----------| --- | --- |---------------------|
 | userId   | string | 是 | 用户 id               |
 
-输出参数：无
+输出参数：无。
 
-## 查询所有用户
+* 查询所有用户
 
 ```
 GET /user
@@ -238,7 +241,7 @@ Response body:
 }
 ```
 
-输入参数：无
+输入参数：无。
 
 输出参数：
 
@@ -252,10 +255,10 @@ Response body:
 | phone    |string  | 是 | 用户电话                 |
 | pwd      |string  | 是 | 用户密码，注意需要md5加密       |
 
+## 会议日志
 
-# 会议日志
+* 查询会议日志
 
-## 查询会议日志
 ```
 GET /meeting
 parameter:
@@ -276,6 +279,7 @@ Response body:
     ]
 }
 ```
+
 输入参数：
 
 | 字段       | 类型 | 是否必须 | 说明                   |
@@ -297,8 +301,9 @@ Response body:
 | subject   | string | 是 | 会议的主题     |
 | host      | string | 是 | 会议的主持人    |
 
-# 操作日志
-## 查询操作日志
+## 操作日志
+
+* 查询操作日志
 
 ```
 GET /log
@@ -318,6 +323,7 @@ Response body:
     ]
 }
 ```
+
 输入参数：
 
 | 字段        | 类型 | 是否必须 | 说明      |
@@ -327,7 +333,7 @@ Response body:
 | ip        | string | 是 | 操作者 ip  |
 | userId      | string | 是 | 操作者 id  |
 
-输出参数：无
+输出参数：无。
 
 | 字段       | 类型     | 是否必须 | 说明     |
 |----------|--------| --- |--------|
@@ -337,9 +343,11 @@ Response body:
 | operate | string | 是 | 具体操作   |
 | ip     | string | 是 | 操作ip   |
 
-# 园区管理
-只有全局管理员可以使用下面的接口
-## 创建院区
+## 园区管理
+
+> 说明：只有全局管理员可以使用下面的接口
+
+* 创建院区
 
 ```
 POST /tenant
@@ -350,6 +358,7 @@ Request body:
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
+
 输入参数：
 
 | 字段     | 类型     | 是否必须 | 说明              |
@@ -358,8 +367,9 @@ Request body:
 | desc   | string | 是 | 院区描述            |
 | log    | string | 是 | 院区的logo文件 |
 
-输出参数：无
-## 修改院区
+输出参数：无。
+
+* 修改院区
 
 ```
 PUT /tenant/:tenantId
@@ -370,6 +380,7 @@ Request body:
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
+
 输入参数：
 
 | 字段       | 类型     | 是否必须 | 说明             |
@@ -379,22 +390,24 @@ Request body:
 | desc     | date   | 是 | 院区描述           |
 | logo     | string | 是 | 院区的 logo 文件 id |
 
-输出参数：无
+输出参数：无。
 
-## 删除院区
+* 删除院区
 
 ```
 DELETE /tenant/:tenantId
 ```
+
 输入参数：
 
 | 字段  | 类型     | 是否必须 | 说明        |
 |-----|--------| --- |-----------|
 | tenantId | string | 是 | 院区 id     |
 
-输出参数：无
+输出参数：无。
 
-## 查看院区
+* 查看院区
+
 ```
 GET /tenant
 Response body:
@@ -410,7 +423,8 @@ Response body:
     ]
 }
 ```
-输入参数：无
+
+输入参数：无。
 
 输出参数：
 
@@ -422,11 +436,12 @@ Response body:
 | logo       | string | 是 | 院区的 logo 文件 id |
 | createTime | date   | 是 | 创建时间           |
 
+## 系统设置
 
-# 系统设置
-只有全局管理员可以使用下面的接口
+> 说明：只有全局管理员可以使用下面的接口。
 
-## 上传文件
+* 上传文件
+
 ```
 POST /file
 Request body:
@@ -439,6 +454,7 @@ Response body:
     "id": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
+
 输入参数：
 
 | 字段         | 类型     | 是否必须 | 说明             |
@@ -451,19 +467,22 @@ Response body:
 |-----|--------| --- |-------|
 | id  | string | 是 | 文件 id |
 
-## 查看文件
+* 查看文件
+
 ```
 GET /file/:fileId
 ```
+
 输入参数：
 
 | 字段         | 类型     | 是否必须 | 说明             |
 |------------|--------| --- |----------------|
 | fileId | file | 是 | 要查询的文件 id |
 
-输出参数：二进制文件
+输出参数：二进制文件。
 
-## 查看系统设置
+* 查看系统设置
+
 ```
 GET /config
 Response body:
@@ -472,7 +491,8 @@ Response body:
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
-输入参数：无
+
+输入参数：无。
 
 输出参数：
 
@@ -481,7 +501,8 @@ Response body:
 | name       | string | 是 | 系统名称           |
 | logo       | string | 是 | 系统logo         |
 
-## 修改系统设置
+* 修改系统设置
+
 ```
 PUT /config
 Request body:
@@ -498,4 +519,4 @@ Request body:
 | name       | string | 是 | 系统名称           |
 | logo       | string | 是 | 系统logo         |
 
-输出参数：无
+输出参数：无。
