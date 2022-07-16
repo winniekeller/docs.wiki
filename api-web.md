@@ -15,17 +15,20 @@
 POST /login
 {
     "name": "admin",
-    "pwd": "827ccb0eea8a706c4c34a16891f84e7b",
-    "code": "7886"
+    "pwd": "827ccb0eea8a706c4c34a16891f84e7b"
 }
-
+ 
 Response:
 {
-    "name": "管理员",
-    "desc": "智慧医院管理员",
-    "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "email": "138888888888@mail.com",
-    "phone": "138888888888"
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "name": "admin",
+        "desc": "智慧医院管理员",
+        "hospitalId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+        "email": "138888888888@mail.com",
+        "phone": "138888888888"
+    }
 }
 ```
 
@@ -34,8 +37,7 @@ Response:
 | 字段 | 类型 | 是否必须 | 说明 |
 | --- | --- | --- | --- |
 | name | string | 是 | 用户名 |
-| pwd | string  | 是 |登陆密码，注意这里需要用md5加密 |
-| code | string  | 是 |验证码 |
+| pwd | string  | 是 |登陆密码，注意这里需要用 sha256（为64位的字符串）加密 |
 
 输出参数：
 
@@ -43,7 +45,7 @@ Response:
 |----------| --- | --- |----------------------|
 | name     | string | 是 | 用户名                  |
 | desc     | string  | 是 | 用户描述                 |
-| tenantId | string  | 是 | 分管园区，当传 ALL 时为分管所有园区 |
+| hospitalId | string  | 是 | 院区，当传 ALL 时为分管所有院区|
 | email    | string  | 是 | 用户的 email            |
 | phone    | string  | 是 | 用户电话                 |
 
@@ -56,7 +58,7 @@ POST /department
 {
     "name": "心脏内科",
     "desc": "心脏内科",
-    "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+    "hospitalId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
     "owner": "张三",
     "phone": "138888888888"
 }
@@ -68,7 +70,7 @@ POST /department
 |----------| --- | --- |----------|
 | name     | string | 是 | 科室名称     |
 | desc     |string  | 是 | 科室描述     |
-| tenantId |string  | 是 | 所属园区的 id |
+| hospitalId |string  | 是 | 所属院区的 id |
 | owner    |string  | 是 | 科室责任人    |
 | phone    |string  | 是 | 责任人电话    |
 
@@ -81,7 +83,6 @@ PUT /department/:departmentId
 {
     "name": "心脏内科",
     "desc": "心脏内科",
-    "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
     "owner": "张三",
     "phone": "138888888888"
 }
@@ -94,7 +95,6 @@ PUT /department/:departmentId
 | departmentId | string | 是 | 科室名 id   |
 | name         | string | 是 | 科室名称     |
 | desc         | string  | 是 | 科室描述     |
-| tenantId     | string  | 是 | 所属园区的 id |
 | owner        | string  | 是 | 科室责任人    |
 | phone        | string  | 是 | 责任人电话    |
 
@@ -116,18 +116,24 @@ DELETE /department/:departmentId
 
 ```
 GET /department
+ 
+Response:
 {
-    "list": [
-        {
-            "id": "department_827ccb0eea8a706c4c34a16891f84e7b",
-            "name": "心脏内科",
-            "desc": "心脏内科",
-            "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
-            "tenantName": "智慧医院",
-            "owner": "张三",
-            "phone": "138888888888"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "id": "department_827ccb0eea8a706c4c34a16891f84e7b",
+                "name": "心脏内科",
+                "desc": "心脏内科",
+                "tenantId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+                "tenantName": "智慧医院",
+                "owner": "张三",
+                "phone": "138888888888"
+            }
+        ]
+    }
 }
 ```
 
@@ -224,18 +230,22 @@ GET /user
  
 Response:
 {
-    "list":[
-        {
-            "id":"user",
-            "name":"管理员",
-            "desc":"智慧医院管理员",
-            "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-            "tenantName":"智慧医院",
-            "email":"138888888888@mail.com",
-            "phone":"138888888888",
-            "pwd":"827ccb0eea8a706c4c34a16891f84e7b"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "id": "user",
+                "name": "管理员",
+                "desc": "智慧医院管理员",
+                "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+                "tenantName": "智慧医院",
+                "email": "138888888888@mail.com",
+                "phone":"138888888888",
+                "pwd":"827ccb0eea8a706c4c34a16891f84e7b"
+            }
+        ]
+    }
 }
 ```
 
@@ -263,17 +273,21 @@ Parameter: startTime=1657954133000&endTime=1657954133000&subject=会议主题&ho
 
 Response:
 {
-    "list": [
-        {
-            "id": "meeting_827ccb0eea8a706c4c34a16891f84e7b",
-            "subject": "会议主题",
-            "starTime": "智慧医院管理员",
-            "endTime": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
-            "host": "智慧医院",
-            "duration": 1657954133000,
-            "join": "智慧医院-心内科,智慧院区-内科"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "id": "meeting_827ccb0eea8a706c4c34a16891f84e7b",
+                "subject": "会议主题",
+                "starTime": "智慧医院管理员",
+                "endTime": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+                "host": "智慧医院",
+                "duration": 1657954133000,
+                "join": "智慧医院-心内科,智慧院区-内科"
+            }
+        ]
+    }
 }
 ```
 
@@ -286,7 +300,7 @@ Response:
 | subject | string | 是 | 会议的主题   |
 | host | string | 是 | 会议的主持人 |
 
-输出参数：无
+输出参数：
 
 | 字段        | 类型     | 是否必须 | 说明        |
 |-----------|--------| --- |-----------|
@@ -308,15 +322,19 @@ Parameter: startTime=1657954133000&endTime=1657954133000&ip=127.0.0.1&userId=use
 
 Response:
 {
-    "list": [
-        {
-            "time": 1657954133000,
-            "userId": "user_827ccb0eea8a706c4c34a16891f84e7b",
-            "userName": "张三",
-            "operate": "登陆系统",
-            "ip": "127.0.0.1"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "time": 1657954133000,
+                "userId": "user_827ccb0eea8a706c4c34a16891f84e7b",
+                "userName": "张三",
+                "operate": "登陆系统",
+                "ip": "127.0.0.1"
+            }
+        ]
+    }
 }
 ```
 
@@ -329,7 +347,7 @@ Response:
 | ip        | string | 是 | 操作者 ip  |
 | userId      | string | 是 | 操作者 id  |
 
-输出参数：无。
+输出参数：
 
 | 字段       | 类型     | 是否必须 | 说明     |
 |----------|--------| --- |--------|
@@ -407,15 +425,19 @@ GET /tenant
 
 Response:
 {
-    "list":[
-        {
-            "id":"tenant_827ccb0eea8a706c4c34a16891f84e7b"
-            "name":"智慧院区",
-            "desc":"智慧院区",
-            "logo":"file_827ccb0eea8a706c4c34a16891f84e7b",
-            "craeteTime": 1657954133000
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list":[
+            {
+                "id": "tenant_827ccb0eea8a706c4c34a16891f84e7b"
+                "name": "智慧院区",
+                "desc": "智慧院区",
+                "logo": "file_827ccb0eea8a706c4c34a16891f84e7b",
+                "craeteTime": 1657954133000
+            }
+        ]
+    }
 }
 ```
 
