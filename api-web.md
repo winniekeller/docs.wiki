@@ -1,7 +1,7 @@
 ## 接口说明
 
 * 根路由：``/manage``。
-* token：xxx。
+* token：由后端 Response 要求浏览器存储在 cookie 中。
 
 ## 验证码方案
 
@@ -25,7 +25,7 @@ Response:
     "data": {
         "name": "admin",
         "desc": "智慧医院管理员",
-        "tenantId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+        "tenantId": "tenantId_827ccb0eea8a706c4c34a16891f84e7b",
         "email": "138888888888@mail.com",
         "phone": "138888888888"
     }
@@ -58,7 +58,7 @@ POST /department
 {
     "name": "心脏内科",
     "desc": "心脏内科",
-    "hospitalId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+    "tenantId": "tenantId_827ccb0eea8a706c4c34a16891f84e7b",
     "owner": "张三",
     "phone": "138888888888"
 }
@@ -70,7 +70,7 @@ POST /department
 |----------| --- | --- |----------|
 | name     | string | 是 | 科室名称     |
 | desc     |string  | 是 | 科室描述     |
-| hospitalId |string  | 是 | 所属院区的 id |
+| tenantId |string  | 是 | 所属院区的 id |
 | owner    |string  | 是 | 科室责任人    |
 | phone    |string  | 是 | 责任人电话    |
 
@@ -79,7 +79,7 @@ POST /department
 * 修改科室
 
 ```
-PUT /department/:departmentId
+PUT /department/:deptId
 {
     "name": "心脏内科",
     "desc": "心脏内科",
@@ -92,7 +92,7 @@ PUT /department/:departmentId
 
 | 字段           | 类型 | 是否必须 | 说明       |
 |--------------| --- | --- |----------|
-| departmentId | string | 是 | 科室名 id   |
+| deptId | string | 是 | 科室名 id   |
 | name         | string | 是 | 科室名称     |
 | desc         | string  | 是 | 科室描述     |
 | owner        | string  | 是 | 科室责任人    |
@@ -103,14 +103,14 @@ PUT /department/:departmentId
 * 删除科室
 
 ```
-DELETE /department/:departmentId
+DELETE /department/:deptId
 ```
 
 输入参数：
 
 | 字段     | 类型 | 是否必须 | 说明       |
 |--------| --- | --- |----------|
-| departmentId   | string | 是 | 科室名 id   |
+| deptId   | string | 是 | 科室名 id   |
 
 * 查询科室列表
 
