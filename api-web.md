@@ -1,66 +1,66 @@
-# 接口约定
+## 接口说明
 
-根路由：``/manage``
-
-token: 使用cookie管理，登陆后自动存储在后端域名下
-
-
-# 登陆接口
+* 根路由：``/manage``。
+* token：xxx。
 
 ## 验证码方案
 
-参考：[EasyCaptcha](https://gitee.com/ele-admin/EasyCaptcha)
+参考：[EasyCaptcha](https://gitee.com/ele-admin/EasyCaptcha)。
 
-## 登陆接口
+## 登录接口
+
+* 登录接口
 
 ```
 POST /login
-request body:
 {
-    "name":"admin",
-    "pwd":"827ccb0eea8a706c4c34a16891f84e7b",
-    "code":"7886"
+    "name": "admin",
+    "pwd": "827ccb0eea8a706c4c34a16891f84e7b"
 }
-
-Response body:
+ 
+Response:
 {
-    "name":"管理员",
-    "desc":"智慧医院管理员",
-    "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "email":"138888888888@mail.com",
-    "phone":"138888888888"
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "name": "admin",
+        "desc": "智慧医院管理员",
+        "tenantId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+        "email": "138888888888@mail.com",
+        "phone": "138888888888"
+    }
 }
 ```
+
 输入参数：
 
 | 字段 | 类型 | 是否必须 | 说明 |
 | --- | --- | --- | --- |
 | name | string | 是 | 用户名 |
-| pwd |string  | 是 |登陆密码，注意这里需要用md5加密 |
-| code |string  | 是 |验证码 |
+| pwd | string  | 是 |登陆密码，注意这里需要用 sha256（为64位的字符串）加密 |
 
 输出参数：
 
 | 字段       | 类型 | 是否必须 | 说明                   |
 |----------| --- | --- |----------------------|
 | name     | string | 是 | 用户名                  |
-| desc     |string  | 是 | 用户描述                 |
-| tenantId |string  | 是 | 分管园区，当传 ALL 时为分管所有园区 |
-| email    |string  | 是 | 用户的 email            |
-| phone    |string  | 是 | 用户电话                 |
+| desc     | string  | 是 | 用户描述                 |
+| hospitalId | string  | 是 | 院区，当传 ALL 时为分管所有院区|
+| email    | string  | 是 | 用户的 email            |
+| phone    | string  | 是 | 用户电话                 |
 
-# 科室管理
+## 科室管理
 
-## 创建科室
+* 创建科室
+
 ```
 POST /department
-request body:
 {
-    "name":"心脏内科",
-    "desc":"心脏内科",
-    "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "owner":"张三",
-    "phone":"138888888888"
+    "name": "心脏内科",
+    "desc": "心脏内科",
+    "hospitalId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+    "owner": "张三",
+    "phone": "138888888888"
 }
 ```
 
@@ -70,21 +70,21 @@ request body:
 |----------| --- | --- |----------|
 | name     | string | 是 | 科室名称     |
 | desc     |string  | 是 | 科室描述     |
-| tenantId |string  | 是 | 所属园区的 id |
+| hospitalId |string  | 是 | 所属院区的 id |
 | owner    |string  | 是 | 科室责任人    |
 | phone    |string  | 是 | 责任人电话    |
 
-输出参数： 无
-## 修改科室
+输出参数：无。
+
+* 修改科室
+
 ```
-PUT /department/:deptId
-request body:
+PUT /department/:departmentId
 {
-    "name":"心脏内科",
-    "desc":"心脏内科",
-    "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "owner":"张三",
-    "phone":"138888888888"
+    "name": "心脏内科",
+    "desc": "心脏内科",
+    "owner": "张三",
+    "phone": "138888888888"
 }
 ```
 
@@ -92,45 +92,52 @@ request body:
 
 | 字段           | 类型 | 是否必须 | 说明       |
 |--------------| --- | --- |----------|
-| deptId | string | 是 | 科室名 id   |
+| departmentId | string | 是 | 科室名 id   |
 | name         | string | 是 | 科室名称     |
-| desc         |string  | 是 | 科室描述     |
-| tenantId     |string  | 是 | 所属园区的 id |
-| owner        |string  | 是 | 科室责任人    |
-| phone        |string  | 是 | 责任人电话    |
+| desc         | string  | 是 | 科室描述     |
+| owner        | string  | 是 | 科室责任人    |
+| phone        | string  | 是 | 责任人电话    |
 
-输出参数： 无
+输出参数：无。
 
-## 删除科室
+* 删除科室
+
 ```
-DELETE /department/:deptId
+DELETE /department/:departmentId
 ```
+
 输入参数：
 
 | 字段     | 类型 | 是否必须 | 说明       |
 |--------| --- | --- |----------|
-| deptId   | string | 是 | 科室名 id   |
+| departmentId   | string | 是 | 科室名 id   |
 
-## 查询科室列表
+* 查询科室列表
+
 ```
 GET /department
-Response body:
+ 
+Response:
 {
-    "list":[
-        {
-            "id":"department_827ccb0eea8a706c4c34a16891f84e7b",
-            "name":"心脏内科",
-            "desc":"心脏内科",
-            "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-            "tenantName":"智慧医院",
-            "owner":"张三",
-            "phone":"138888888888"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "id": "department_827ccb0eea8a706c4c34a16891f84e7b",
+                "name": "心脏内科",
+                "desc": "心脏内科",
+                "tenantId": "hospital_827ccb0eea8a706c4c34a16891f84e7b",
+                "tenantName": "智慧医院",
+                "owner": "张三",
+                "phone": "138888888888"
+            }
+        ]
+    }
 }
 ```
 
-输入参数：无
+输入参数：无。
 
 输出参数：
 
@@ -144,14 +151,13 @@ Response body:
 | owner      |string  | 是 | 科室责任人    |
 | phone      |string  | 是 | 责任人电话    |
 
-# 用户管理
+## 用户管理
+> 注意：只有全局管理可以使用相关功能。
 
-注意，只有全局管理可以使用相关功能
-## 创建用户
+* 创建用户
 
 ```
 POST /user
-request body:
 {
     "name":"管理员",
     "desc":"智慧医院管理员",
@@ -173,20 +179,19 @@ request body:
 | phone    |string  | 是 | 用户电话                 |
 | pwd      |string  | 是 | 用户密码，注意需要md5加密       |
 
-输出参数： 无
+输出参数： 无。
 
-## 修改用户
+* 修改用户
 
 ```
 PUT /user/:userId
-request body:
 {
     "name":"管理员",
-    "desc":"智慧医院管理员",
-    "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-    "email":"138888888888@mail.com",
-    "phone":"138888888888"
-    "pwd":"827ccb0eea8a706c4c34a16891f84e7b"
+    "desc": "智慧医院管理员",
+    "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+    "email": "138888888888@mail.com",
+    "phone": "138888888888",
+    "pwd": "827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
 
@@ -196,15 +201,15 @@ request body:
 |----------| --- | --- |----------------------|
 | userId   | string | 是 | 用户 id                |
 | name     | string | 是 | 用户名                  |
-| desc     |string  | 是 | 用户描述                 |
-| tenantId |string  | 是 | 分管园区，当传 ALL 时为分管所有园区 |
-| email    |string  | 是 | 用户的 email            |
-| phone    |string  | 是 | 用户电话                 |
-| pwd      |string  | 是 | 用户密码，注意需要md5加密       |
+| desc     | string  | 是 | 用户描述                 |
+| tenantId | string  | 是 | 分管园区，当传 ALL 时为分管所有园区 |
+| email    | string  | 是 | 用户的 email            |
+| phone    | string  | 是 | 用户电话                 |
+| pwd      | string  | 是 | 用户密码，注意需要md5加密       |
 
-输出参数：无
+输出参数：无。
 
-## 删除用户
+* 删除用户
 
 ```
 DELETE /user/:userId
@@ -216,30 +221,35 @@ DELETE /user/:userId
 |----------| --- | --- |---------------------|
 | userId   | string | 是 | 用户 id               |
 
-输出参数：无
+输出参数：无。
 
-## 查询所有用户
+* 查询所有用户
 
 ```
 GET /user
-Response body:
+ 
+Response:
 {
-    "list":[
-        {
-            "id":"user",
-            "name":"管理员",
-            "desc":"智慧医院管理员",
-            "tenantId":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-            "tenantName":"智慧医院",
-            "email":"138888888888@mail.com",
-            "phone":"138888888888",
-            "pwd":"827ccb0eea8a706c4c34a16891f84e7b"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "id": "user",
+                "name": "管理员",
+                "desc": "智慧医院管理员",
+                "tenantId": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+                "tenantName": "智慧医院",
+                "email": "138888888888@mail.com",
+                "phone":"138888888888",
+                "pwd":"827ccb0eea8a706c4c34a16891f84e7b"
+            }
+        ]
+    }
 }
 ```
 
-输入参数：无
+输入参数：无。
 
 输出参数：
 
@@ -247,36 +257,40 @@ Response body:
 |----------| --- | --- |----------------------|
 | id       | string | 是 | 用户 id                |
 | name     | string | 是 | 用户名                  |
-| desc     |string  | 是 | 用户描述                 |
-| tenantId |string  | 是 | 分管园区，当传 ALL 时为分管所有园区 |
-| email    |string  | 是 | 用户的 email            |
-| phone    |string  | 是 | 用户电话                 |
-| pwd      |string  | 是 | 用户密码，注意需要md5加密       |
+| desc     | string  | 是 | 用户描述                 |
+| tenantId | string  | 是 | 分管园区，当传 ALL 时为分管所有园区 |
+| email    | string  | 是 | 用户的 email            |
+| phone    | string  | 是 | 用户电话                 |
+| pwd      | string  | 是 | 用户密码，注意需要md5加密       |
 
+## 会议日志
 
-# 会议日志
+* 查询会议日志
 
-## 查询会议日志
 ```
 GET /meeting
-parameter:
-startTime=1657954133000&endTime=1657954133000&subject=会议主题&host=张三
+Parameter: startTime=1657954133000&endTime=1657954133000&subject=会议主题&host=张三
 
-Response body:
+Response:
 {
-    "list":[
-        {
-            "id":"meeting_827ccb0eea8a706c4c34a16891f84e7b",
-            "subject":"会议主题",
-            "starTime":"智慧医院管理员",
-            "endTime":"tenant_827ccb0eea8a706c4c34a16891f84e7b",
-            "host":"智慧医院",
-            "duration":1657954133000,
-            "join":"智慧医院-心内科,智慧院区-内科"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "id": "meeting_827ccb0eea8a706c4c34a16891f84e7b",
+                "subject": "会议主题",
+                "starTime": "智慧医院管理员",
+                "endTime": "tenant_827ccb0eea8a706c4c34a16891f84e7b",
+                "host": "智慧医院",
+                "duration": 1657954133000,
+                "join": "智慧医院-心内科,智慧院区-内科"
+            }
+        ]
+    }
 }
 ```
+
 输入参数：
 
 | 字段       | 类型 | 是否必须 | 说明                   |
@@ -286,7 +300,7 @@ Response body:
 | subject | string | 是 | 会议的主题   |
 | host | string | 是 | 会议的主持人 |
 
-输出参数：无
+输出参数：
 
 | 字段        | 类型     | 是否必须 | 说明        |
 |-----------|--------| --- |-----------|
@@ -298,27 +312,32 @@ Response body:
 | subject   | string | 是 | 会议的主题     |
 | host      | string | 是 | 会议的主持人    |
 
-# 操作日志
-## 查询操作日志
+## 操作日志
+
+* 查询操作日志
 
 ```
 GET /log
-parameter:
-startTime=1657954133000&endTime=1657954133000&ip=127.0.0.1&userId=user_user_827ccb0eea8a706c4c34a16891f84e7b
+Parameter: startTime=1657954133000&endTime=1657954133000&ip=127.0.0.1&userId=user_user_827ccb0eea8a706c4c34a16891f84e7b
 
-Response body:
+Response:
 {
-    "list":[
-        {
-            "time":1657954133000,
-            "userId":"user_827ccb0eea8a706c4c34a16891f84e7b",
-            "userName":"张三",
-            "operate":"登陆系统",
-            "ip":"127.0.0.1"
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list": [
+            {
+                "time": 1657954133000,
+                "userId": "user_827ccb0eea8a706c4c34a16891f84e7b",
+                "userName": "张三",
+                "operate": "登陆系统",
+                "ip": "127.0.0.1"
+            }
+        ]
+    }
 }
 ```
+
 输入参数：
 
 | 字段        | 类型 | 是否必须 | 说明      |
@@ -328,7 +347,7 @@ Response body:
 | ip        | string | 是 | 操作者 ip  |
 | userId      | string | 是 | 操作者 id  |
 
-输出参数：无
+输出参数：
 
 | 字段       | 类型     | 是否必须 | 说明     |
 |----------|--------| --- |--------|
@@ -338,19 +357,21 @@ Response body:
 | operate | string | 是 | 具体操作   |
 | ip     | string | 是 | 操作ip   |
 
-# 园区管理
-只有全局管理员可以使用下面的接口
-## 创建院区
+## 园区管理
+
+> 说明：只有全局管理员可以使用下面的接口。
+
+* 创建院区
 
 ```
 POST /tenant
-Request body:
 {
     "name":"管理员",
     "desc":"智慧医院管理员",
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
+
 输入参数：
 
 | 字段     | 类型     | 是否必须 | 说明              |
@@ -359,18 +380,19 @@ Request body:
 | desc   | string | 是 | 院区描述            |
 | log    | string | 是 | 院区的logo文件 |
 
-输出参数：无
-## 修改院区
+输出参数：无。
+
+* 修改院区
 
 ```
 PUT /tenant/:tenantId
-Request body:
 {
     "name":"管理员",
     "desc":"智慧医院管理员",
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
+
 输入参数：
 
 | 字段       | 类型     | 是否必须 | 说明             |
@@ -380,38 +402,46 @@ Request body:
 | desc     | date   | 是 | 院区描述           |
 | logo     | string | 是 | 院区的 logo 文件 id |
 
-输出参数：无
+输出参数：无。
 
-## 删除院区
+* 删除院区
 
 ```
 DELETE /tenant/:tenantId
 ```
+
 输入参数：
 
 | 字段  | 类型     | 是否必须 | 说明        |
 |-----|--------| --- |-----------|
 | tenantId | string | 是 | 院区 id     |
 
-输出参数：无
+输出参数：无。
 
-## 查看院区
+* 查看院区
+
 ```
 GET /tenant
-Response body:
+
+Response:
 {
-    "list":[
-        {
-            "id":"tenant_827ccb0eea8a706c4c34a16891f84e7b"
-            "name":"智慧院区",
-            "desc":"智慧院区",
-            "logo":"file_827ccb0eea8a706c4c34a16891f84e7b",
-            "craeteTime": 1657954133000
-        }
-    ]
+    "code": 0,
+    "msg": "OK",
+    "data": {
+        "list":[
+            {
+                "id": "tenant_827ccb0eea8a706c4c34a16891f84e7b"
+                "name": "智慧院区",
+                "desc": "智慧院区",
+                "logo": "file_827ccb0eea8a706c4c34a16891f84e7b",
+                "craeteTime": 1657954133000
+            }
+        ]
+    }
 }
 ```
-输入参数：无
+
+输入参数：无。
 
 输出参数：
 
@@ -423,23 +453,24 @@ Response body:
 | logo       | string | 是 | 院区的 logo 文件 id |
 | createTime | date   | 是 | 创建时间           |
 
+## 系统设置
 
-# 系统设置
-只有全局管理员可以使用下面的接口
+> 说明：只有全局管理员可以使用下面的接口。
 
-## 上传文件
+* 上传文件
+
 ```
 POST /file
-Request body:
 {
     "file":file
 }
 
-Response body:
+Response:
 {
     "id": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
+
 输入参数：
 
 | 字段         | 类型     | 是否必须 | 说明             |
@@ -452,28 +483,33 @@ Response body:
 |-----|--------| --- |-------|
 | id  | string | 是 | 文件 id |
 
-## 查看文件
+* 查看文件
+
 ```
 GET /file/:fileId
 ```
+
 输入参数：
 
 | 字段         | 类型     | 是否必须 | 说明             |
 |------------|--------| --- |----------------|
 | fileId | file | 是 | 要查询的文件 id |
 
-输出参数：二进制文件
+输出参数：二进制文件。
 
-## 查看系统设置
+* 查看系统设置
+
 ```
 GET /config
-Response body:
+ 
+Response:
 {
-    "name":"管理员",
+    "name": "管理员",
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
-输入参数：无
+
+输入参数：无。
 
 输出参数：
 
@@ -482,12 +518,12 @@ Response body:
 | name       | string | 是 | 系统名称           |
 | logo       | string | 是 | 系统logo         |
 
-## 修改系统设置
+* 修改系统设置
+
 ```
 PUT /config
-Request body:
 {
-    "name":"管理员",
+    "name": "管理员",
     "logo": "file_827ccb0eea8a706c4c34a16891f84e7b"
 }
 ```
@@ -499,4 +535,4 @@ Request body:
 | name       | string | 是 | 系统名称           |
 | logo       | string | 是 | 系统logo         |
 
-输出参数：无
+输出参数：无。
