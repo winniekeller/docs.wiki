@@ -2,8 +2,7 @@
 * [系统概设](https://github.com/winniekeller/docs/wiki/design)
 
 ## 数据库设计
-* [管理端数据库](https://github.com/winniekeller/docs/wiki/db-web)
-* [PC端数据库](https://github.com/winniekeller/docs/wiki/db-pc)
+* [数据库](https://github.com/winniekeller/medical-cloud-service/blob/develop/src/main/resources/tables.sql)
 
 ## API说明
 
