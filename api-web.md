@@ -2,6 +2,7 @@
 
 根路由：``/manage``
 
+token: 使用cookie管理，登陆后自动存储在后端域名下
 
 
 # 登陆接口
@@ -76,7 +77,7 @@ request body:
 输出参数： 无
 ## 修改科室
 ```
-PUT /department/:departmentId
+PUT /department/:deptId
 request body:
 {
     "name":"心脏内科",
@@ -91,7 +92,7 @@ request body:
 
 | 字段           | 类型 | 是否必须 | 说明       |
 |--------------| --- | --- |----------|
-| departmentId | string | 是 | 科室名 id   |
+| deptId | string | 是 | 科室名 id   |
 | name         | string | 是 | 科室名称     |
 | desc         |string  | 是 | 科室描述     |
 | tenantId     |string  | 是 | 所属园区的 id |
@@ -102,13 +103,13 @@ request body:
 
 ## 删除科室
 ```
-DELETE /department/:departmentId
+DELETE /department/:deptId
 ```
 输入参数：
 
 | 字段     | 类型 | 是否必须 | 说明       |
 |--------| --- | --- |----------|
-| departmentId   | string | 是 | 科室名 id   |
+| deptId   | string | 是 | 科室名 id   |
 
 ## 查询科室列表
 ```
