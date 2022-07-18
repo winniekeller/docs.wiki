@@ -19,11 +19,22 @@
 | department id | dept_{MD5(UUID)} | 部门 id |
 | team id | team_{MD5(UUID)} | 协作组 id  |
 | manager id | manager_{MD5(UUID)} | 管理端用户 id |
-| cooperation code | | 协作码 |
 | operate log id | log_{MD5(UUID)} | 操作日志 |
 | file id | file_{MD5(UUID)} | 文件 id |
 | manager token | t_{MD5(UUID)} | 管理端 token |
 | pc token | t_{MD5(UUID)} | pc 端 token |
+
+* 协作码生成方法-Cooperation Code
+
+0~2bit：year % 8
+3~6bit：month % 16
+7~11bit：day % 32
+12~16bit：hour % 32
+17~22bit：minutes % 64
+23~29bit：自增 id % 128，0~127
+30~31bit：机器编号，支持 4 台 server
+
+数字范围是：0~4294967295。
 
 * 管理端返回码参考
 
