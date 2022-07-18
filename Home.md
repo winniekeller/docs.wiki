@@ -13,10 +13,17 @@
 ### 公共说明
 * id生成规范
 
-| 字段 | 生成规则 |
-| --- | --- |
-| hospital id | string |
-| department id | string  |
+| 字段 | 生成规则 | 说明 |
+| --- | --- | --- |
+| hospital id | hospital_{MD5(UUID)} | 院区 id |
+| department id | dept_{MD5(UUID)} | 部门 id |
+| team id | team_{MD5(UUID)} | 协作组 id  |
+| manager id | manager_{MD5(UUID)} | 管理端用户 id |
+| cooperation code | | 协作码 |
+| operate log id | log_{MD5(UUID)} | 操作日志 |
+| file id | file_{MD5(UUID)} | 文件 id |
+| manager token | t_{MD5(UUID)} | 管理端 token |
+| pc token | t_{MD5(UUID)} | pc 端 token |
 
 * 管理端返回码参考
 
