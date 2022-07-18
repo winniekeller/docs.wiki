@@ -26,8 +26,8 @@
 
 * 协作码生成方法-Cooperation Code
 
-0~2bit：year % 8
-3~6bit：month % 16
+1. 0~2bit：year % 8
+2. 3~6bit：month % 16
 7~11bit：day % 32
 12~16bit：hour % 32
 17~22bit：minutes % 64
