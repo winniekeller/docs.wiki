@@ -28,11 +28,11 @@
 
 1. 0~2bit：year % 8
 2. 3~6bit：month % 16
-7~11bit：day % 32
-12~16bit：hour % 32
-17~22bit：minutes % 64
-23~29bit：自增 id % 128，0~127
-30~31bit：机器编号，支持 4 台 server
+3. 7~11bit：day % 32
+4. 12~16bit：hour % 32
+5. 17~22bit：minutes % 64
+6. 23~29bit：自增 id % 128，0~127
+7. 30~31bit：机器编号，支持 4 台 server
 
 数字范围是：0~4294967295。
 
