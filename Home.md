@@ -11,7 +11,7 @@
 * [PC端API](https://github.com/winniekeller/docs/wiki/api-pc)
 
 ### 公共说明
-* id生成规范
+* id 生成规范
 
 | 字段 | 生成规则 | 说明 |
 | --- | --- | --- |
